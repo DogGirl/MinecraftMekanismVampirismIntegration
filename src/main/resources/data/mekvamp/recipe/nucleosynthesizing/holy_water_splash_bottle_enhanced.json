@@ -1,0 +1,17 @@
+{
+  "type": "mekanism:nucleosynthesizing",
+  "item_input": {
+    "count": 1,
+    "item": "vampirism:holy_water_splash_bottle_normal"
+  },
+  "chemical_input": {
+    "chemical": "mekanism:antimatter",
+    "amount": 2
+  },
+  "duration": 500,
+  "per_tick_usage": false,
+  "output": {
+    "id": "vampirism:holy_water_splash_bottle_enhanced",
+    "count": 1
+  }
+}

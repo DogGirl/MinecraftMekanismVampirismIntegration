@@ -6,6 +6,7 @@ import net.minecraft.world.item.Rarity;
 
 public class Modules {
     public static final ModuleDeferredRegister MODULES = new ModuleDeferredRegister(MekVamp.MODID);
-    public static final ModuleRegistryObject<SunscreenModule> SUNSCREEN_MODULE = MODULES.register("sunscreen_unit", SunscreenModule::new, () -> Items.SUNSCREEN_MODULE.get(), m -> m.rarity(Rarity.RARE));
-    public static final ModuleRegistryObject<AutoFeedingModule> FEEDING_MODULE = MODULES.register("auto_feeding_unit", AutoFeedingModule::new, () -> Items.FEEDING_MODULE.get(), m -> m.rarity(Rarity.RARE));
+    public static final ModuleRegistryObject<SunscreenModule> SUNSCREEN_MODULE = MODULES.registerInstanced("sunscreen_unit", SunscreenModule::new, () -> Items.SUNSCREEN_MODULE, m -> m);
+    public static final ModuleRegistryObject<AutoFeedingModule> FEEDING_MODULE = MODULES.registerInstanced("auto_feeding_unit", AutoFeedingModule::new, () -> Items.FEEDING_MODULE, m -> m);
 }
+

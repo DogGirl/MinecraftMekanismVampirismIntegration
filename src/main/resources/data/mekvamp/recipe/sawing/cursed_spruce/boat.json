@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:sawing",
+  "input": {
+    "count": 1,
+    "item": "vampirism:cursed_spruce_boat"
+  },
+  "main_output": {
+    "count": 5,
+    "id": "vampirism:cursed_spruce_planks"
+  }
+}

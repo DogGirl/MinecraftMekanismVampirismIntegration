@@ -10,7 +10,7 @@ public class Items {
     
     public static ItemRegistryObject<ItemModule> registerModule(ItemDeferredRegister register, ModuleRegistryObject<?> moduleDataSupplier)
 	{
-		return register.registerModule(moduleDataSupplier);
+		return register.registerModule(moduleDataSupplier, net.minecraft.world.item.Rarity.RARE);
 	}
     
 

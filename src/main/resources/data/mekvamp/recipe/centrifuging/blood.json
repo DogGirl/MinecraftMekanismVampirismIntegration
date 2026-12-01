@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:centrifuging",
+  "input": {
+    "amount": 1,
+    "chemical": "mekvamp:gaseous_impure_blood"
+  },
+  "output": {
+    "amount": 1,
+    "id": "mekvamp:gaseous_blood"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:enriching",
+  "input": {
+    "count": 1,
+    "item": "vampirism:dark_spruce_sapling"
+  },
+  "output": {
+    "id": "vampirism:cursed_spruce_sapling",
+    "count": 1
+  }
+}

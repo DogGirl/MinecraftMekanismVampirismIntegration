@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="mekvamp"
+version="1.1-1.21.1"
+displayName="Mekanism Vampirism Integration"
+authors="msdoggirl"
+[[dependencies.mekvamp]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.267,21.2)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.mekvamp]]
+    modId="mekanism"
+    type="required"
+    versionRange="[10.7.19,10.8)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.mekvamp]]
+    modId="vampirism"
+    type="required"
+    versionRange="[1.10.13,1.11)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.mekvamp]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"

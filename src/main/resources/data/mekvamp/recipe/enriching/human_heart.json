@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:enriching",
+  "input": {
+    "count": 1,
+    "item": "vampirism:weak_human_heart"
+  },
+  "output": {
+    "id": "vampirism:human_heart",
+    "count": 1
+  }
+}

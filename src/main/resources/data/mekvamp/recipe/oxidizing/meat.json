@@ -1,0 +1,11 @@
+{
+  "type": "mekvamp:oxidizing_meat",
+  "input": {
+    "count": 1,
+    "tag": "minecraft:meat"
+  },
+  "output": {
+    "amount": 4,
+    "id": "mekvamp:gaseous_impure_blood"
+  }
+}

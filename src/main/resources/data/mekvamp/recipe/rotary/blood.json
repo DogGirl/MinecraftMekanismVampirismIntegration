@@ -1,0 +1,19 @@
+{
+  "type": "mekanism:rotary",
+  "fluid_input": {
+    "amount": 1,
+    "fluid": "vampirism:blood"
+  },
+  "chemical_output": {
+    "amount": 1,
+    "id": "mekvamp:gaseous_blood"
+  },
+  "chemical_input": {
+    "amount": 1,
+    "chemical": "mekvamp:gaseous_blood"
+  },
+  "fluid_output": {
+    "amount": 1,
+    "id": "vampirism:blood"
+  }
+}

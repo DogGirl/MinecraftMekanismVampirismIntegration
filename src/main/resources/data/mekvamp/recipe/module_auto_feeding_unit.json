@@ -13,6 +13,7 @@
     "E": { "item": "mekanism:pellet_polonium" }
   },
   "result": {
-    "item": "mekvamp:module_sunscreen_unit"
+    "id": "mekvamp:module_sunscreen_unit"
   }
 }
+

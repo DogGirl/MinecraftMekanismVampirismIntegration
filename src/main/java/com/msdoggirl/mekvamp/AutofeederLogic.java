@@ -1,21 +1,17 @@
 package com.msdoggirl.mekvamp;
 
-import java.util.concurrent.atomic.AtomicInteger;
 
 import de.teamlapen.vampirism.api.VReference;
 import de.teamlapen.vampirism.api.VampirismAPI;
 import de.teamlapen.vampirism.api.entity.player.vampire.IBloodStats;
 import de.teamlapen.vampirism.api.entity.player.vampire.IVampirePlayer;
 import de.teamlapen.vampirism.entity.vampire.DrinkBloodContext;
-import mekanism.api.gear.IModule;
-import mekanism.api.gear.IModuleHelper;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 
 
@@ -35,11 +31,6 @@ public class AutofeederLogic {
         long lastFeed = data.getLong("mekvamp_last_feed");
 
 
-        ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD); // or whichever slot you want
-        IModule<AutoFeedingModule> module = IModuleHelper.INSTANCE.load(helmet, Modules.FEEDING_MODULE);
-        if (module == null || !module.isEnabled()) return;
-
-
         IVampirePlayer vampire = VampirismAPI.getVampirePlayer(player).orElse(null);
         if (vampire == null) return;
 
@@ -55,35 +46,27 @@ public class AutofeederLogic {
 
         int request = Math.min(BLOOD_STEP, missing) * 100;
 
-        for (ItemStack stack : player.getInventory().items) {
+
+        for (int slot = 0; slot < player.getInventory().items.size(); slot++) {
+            ItemStack stack = player.getInventory().items.get(slot);
             if (stack.isEmpty()) continue;
-            int gained = drainBloodFromItem(stack, request);
+            var handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+            if (handler == null) continue;
+
+            FluidStack wanted = new FluidStack(VReference.BLOOD.get(), request);
+            int available = handler.drain(wanted, IFluidHandler.FluidAction.SIMULATE).getAmount();
+            int wholePoints = available / 100;
+            if (wholePoints == 0) continue;
+
+            DrinkBloodContext context = new DrinkBloodContext(stack.copy());
+            wanted.setAmount(wholePoints * 100);
+            int gained = handler.drain(wanted, IFluidHandler.FluidAction.EXECUTE).getAmount() / 100;
+            player.getInventory().setItem(slot, handler.getContainer());
             if (gained > 0) {
-                vampire.drinkBlood(gained / 100, 0, new DrinkBloodContext(stack.copy()));
+                vampire.drinkBlood(gained, 0, context);
                 data.putLong("mekvamp_last_feed", currentTime);
-                System.out.println("Player is missing " + request + " units of blood.");
                 return;
             }
         }
     }
-
-    private static int drainBloodFromItem(ItemStack stack, int maxAmount) {
-    
-    if (stack.isEmpty()) return 0;
-
-        AtomicInteger drainedAmount = new AtomicInteger(0);
-        stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).ifPresent(handler -> {
-            FluidStack wanted = new FluidStack(VReference.BLOOD.get(), maxAmount);
-            // Simulate to verify fluid type and availability
-            FluidStack sim = handler.drain(wanted, IFluidHandler.FluidAction.SIMULATE);
-            if (!sim.isEmpty() && sim.getAmount() > 0 && sim.getFluid().isSame(VReference.BLOOD.get())) {
-                FluidStack exec = handler.drain(wanted, IFluidHandler.FluidAction.EXECUTE);
-                drainedAmount.set(exec.getAmount());
-            }
-        });
-
-        return drainedAmount.get();
-    }
-
 }
-

@@ -1,4 +1,6 @@
 {
+  "chemical.mekvamp.gaseous_impure_blood": "Gaseous Impure Blood",
+  "chemical.mekvamp.gaseous_blood": "Gaseous Blood",
   "module.mekvamp.sunscreen_unit" : "Solar Shielding Unit",
   "module.mekvamp.auto_feeding_unit" : "Transfusion Unit",
   "description.mekvamp.auto_feeding_unit" : "§cVampires Only§r - Utilizes a complex network of sensors to monitor vampiric thirst, and injects blood directly into the digestive system when required. Requires a fluid tank filled with fresh blood in inventory.",
